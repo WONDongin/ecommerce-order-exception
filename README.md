@@ -14,7 +14,7 @@ flowchart TD
     Batch["Spring Batch · 반품과 환불 이력 대조"]
     Check{"입고 완료 · 기한 초과 · 환불 기록 없음"}
     Queue["예외 건 저장 · SQS 분석 요청"]
-    AI["AI 분석 서비스 · 이력 조회 및 처리안 저장"]
+    AI["AI 분석 서비스 · LLM 처리안 생성 및 저장"]
     Review["운영자 · 근거 확인 및 승인"]
 
     Batch --> Check
@@ -58,9 +58,10 @@ flowchart TD
 
 #### 4) AI 도구 호출과 운영자 검토
 
-- **Spring AI Tool Calling** — 조회 결과에 따라 반품 입고 이력, 결제·환불 이력, 환불 정책을 확인
+- **Spring AI Tool Calling** — LLM이 필요한 도구를 요청하면 분석 서비스가 반품 입고 이력, 결제·환불 이력, 환불 정책을 조회해 결과를 모델에 전달
+- **LLM의 역할** — 대규모 언어 모델이 조회 결과를 바탕으로 확인된 사실과 권장 조치를 정리해 처리안 초안을 작성
 - **근거 표시** — 처리안에 확인된 사실과 참고 근거, 권장 조치를 기록하고 운영자 화면에서 검토
-- **모델 연동** — 로컬 LLM으로 개발하고 대표 사례는 OpenAI API로 검증 예정
+- **모델 연동 계획** — 로컬 LLM으로 개발하고, 대표 주문의 도구 호출부터 처리안 생성까지 OpenAI API로 검증 예정
 
 <br>
 
@@ -71,7 +72,8 @@ flowchart TD
 | **Frontend** | Next.js | Docker Compose → AWS EC2 |
 | **Backend** | Java, Spring Boot, Spring Batch, Spring AI | Docker Compose → Amazon ECS on EC2 |
 | **Database** | PostgreSQL, 서비스별 스키마·접속 계정 | 로컬 PostgreSQL → Neon |
-| **Message Queue · AI** | Amazon SQS, DLQ, 로컬 LLM, OpenAI API | 로컬 앱에서도 실제 SQS 연동 계획 |
+| **Message Queue** | Amazon SQS, DLQ | 로컬 앱에서도 실제 SQS 연동 계획 |
+| **LLM** | 로컬 LLM, OpenAI API | 로컬 모델로 개발, OpenAI API 연동 검증 예정 |
 | **Container · Logs** | Docker, Amazon ECR Public, CloudWatch | Docker Desktop → AWS |
 | **Test · CI** | JUnit, GitHub Actions | 통합 테스트·자동 빌드 구성 예정 |
 
@@ -92,13 +94,13 @@ flowchart TB
 
     Queue["Amazon SQS"]
     DB["Neon PostgreSQL · 서비스별 스키마"]
-    Model["OpenAI API"]
+    Model["LLM · OpenAI API"]
 
     Order -->|"분석 요청"| Queue
     Queue -->|"작업 수신"| AI
     Order -->|"주문 · 검토 이력"| DB
     AI -->|"처리안 저장"| DB
-    AI -->|"모델 호출"| Model
+    AI <-->|"도구 호출 요청 · 조회 결과 · 처리안"| Model
 ```
 
 ### 📌 테스트 및 CI
