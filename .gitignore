@@ -1,0 +1,66 @@
+# Frontend — Next.js
+/frontend/node_modules/
+/frontend/.pnp
+/frontend/.pnp.*
+/frontend/.yarn/*
+!/frontend/.yarn/patches/
+!/frontend/.yarn/plugins/
+!/frontend/.yarn/releases/
+!/frontend/.yarn/versions/
+
+/frontend/coverage/
+/frontend/.next/
+/frontend/out/
+/frontend/build/
+/frontend/.vercel/
+/frontend/next-env.d.ts
+/frontend/**/*.tsbuildinfo
+
+/frontend/**/npm-debug.log*
+/frontend/**/yarn-debug.log*
+/frontend/**/yarn-error.log*
+/frontend/**/.pnpm-debug.log*
+
+# Order Service — Spring Boot
+/backend/order-service/HELP.md
+/backend/order-service/.gradle/
+/backend/order-service/build/
+/backend/order-service/bin/
+/backend/order-service/out/
+
+# AI Analysis Service — Spring Boot
+/backend/ai-analysis-service/HELP.md
+/backend/ai-analysis-service/.gradle/
+/backend/ai-analysis-service/build/
+/backend/ai-analysis-service/bin/
+/backend/ai-analysis-service/out/
+
+# Common — IDE files
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# NetBeans
+/backend/*/nbproject/private/
+/backend/*/nbbuild/
+/backend/*/dist/
+/backend/*/nbdist/
+/backend/*/.nb-gradle/
+
+# Common — environment files and local files
+.env*
+!.env.example
+*.pem
+.DS_Store
+Thumbs.db
