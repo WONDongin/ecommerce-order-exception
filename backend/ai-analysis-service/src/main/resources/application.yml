@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: ai-analysis-service
+  main:
+    web-application-type: none
+  datasource:
+    url: "${DB_URL}"
+    username: "${DB_USERNAME}"
+    password: "${DB_PASSWORD}"
