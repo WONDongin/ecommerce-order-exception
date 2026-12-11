@@ -61,6 +61,7 @@
 # Common — environment files and local files
 .env*
 !.env.example
+application-local.yml
 *.pem
 .DS_Store
 Thumbs.db
